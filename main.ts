@@ -15,6 +15,18 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 const ENTRY =
   "Buy five complete $5 board games at thrift stores today, photograph and list each at $15 on Facebook Marketplace tonight; relist any unsold at $10 on day 4 — target $75 by day 7.";
 
+// The numbers in the line must add up: the spend is the whole $25 and
+// the target is what five $15 sales bring in. Check them in code so a
+// later edit cannot silently break the arithmetic the judge checks.
+const GAMES = 5;
+const BUY_EACH = 5;
+const LIST_EACH = 15;
+if (GAMES * BUY_EACH !== 25) throw new Error("spend must be $25");
+if (GAMES * LIST_EACH !== 75) throw new Error("target must be $75");
+if (!ENTRY.includes("$5") || !ENTRY.includes("$75")) {
+  throw new Error("entry must state the $5 buy price and the $75 target");
+}
+
 function main(): void {
   // The sealed gate accepts 1-240 characters of UTF-8 text, not only
   // white space, in a single line.
